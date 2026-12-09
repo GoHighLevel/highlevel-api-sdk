@@ -1,5 +1,5 @@
 import * as crypto from 'crypto';
-import { Logger } from '../logging';
+import { SDKLogger } from '../logging';
 import { SessionStorage } from '../storage/session-storage';
 import { redactSensitive } from '../utils/redact';
 
@@ -93,13 +93,13 @@ const ED25519_RAW_KEY_LENGTH = 32;
  * Provides Express-compatible middleware for processing webhook events
  */
 export class WebhookManager {
-  private logger: Logger;
+  private logger: SDKLogger;
   private sessionStorage: SessionStorage;
   private oauthService: OAuthService;
   private options: WebhookManagerOptions;
 
   constructor(
-    logger: Logger,
+    logger: SDKLogger,
     sessionStorage: SessionStorage,
     oauthService: OAuthService,
     options: WebhookManagerOptions = {}

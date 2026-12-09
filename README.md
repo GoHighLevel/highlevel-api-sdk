@@ -340,6 +340,10 @@ const ghl = new HighLevel({
 });
 ```
 
+To route SDK logs through your application logger, pass `logger` with `error`,
+`warn`, `info`, and `debug` methods. The custom logger controls filtering.
+If it supports `child(prefix)`, the SDK uses child loggers for session storage.
+
 ## Usage Examples
 
 **NOTE**: If companyId or locationId is part of query, body or header parameter then you don't need to pass it specifically. But if it is not, then you need to pass it in headers as shown below.

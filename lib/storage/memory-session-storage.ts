@@ -1,6 +1,6 @@
 import { SessionStorage } from './session-storage';
 import { ISessionData } from './interfaces';
-import { Logger } from '../logging';
+import { Logger, SDKLogger } from '../logging';
 
 export interface MemorySessionStorageOptions {
   /**
@@ -24,8 +24,8 @@ export class MemorySessionStorage extends SessionStorage {
   private isInitialized: boolean = false;
   private maxEntries?: number;
 
-  constructor(logger?: Logger, options: MemorySessionStorageOptions = {}) {
-    super(logger ? logger.child('Memory') : new Logger('warn', 'GHL SDK Memory'));
+  constructor(logger?: SDKLogger, options: MemorySessionStorageOptions = {}) {
+    super(logger ? (logger.child?.('Memory') ?? logger) : new Logger('warn', 'GHL SDK Memory'));
     if (options.maxEntries !== undefined && (!Number.isInteger(options.maxEntries) || options.maxEntries < 1)) {
       throw new Error('maxEntries must be a positive integer');
     }
