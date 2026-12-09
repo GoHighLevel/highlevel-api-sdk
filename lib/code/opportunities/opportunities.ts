@@ -126,12 +126,12 @@ export class Opportunities {
       method: 'POST',
       url: buildUrl('/opportunities/search', extracted.path),
       params: extracted.query,
-      headers: { ...extracted.header, ...options?.headers },
       data: requestBody,
       __secutiryRequirements: requirements,
       
       __pathParams: extracted.path,
-      ...options
+      ...options,
+      headers: { Version: 'v3', ...extracted.header, ...options?.headers }
     };
 
     const authToken = await getAuthToken(this.client, requirements, config.headers || {}, { ...config.params || {}, ...config.__pathParams }, requestBody);

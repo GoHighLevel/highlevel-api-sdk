@@ -54,6 +54,7 @@ export interface SearchOpportunitiesResponseSchema {
   customFields?: CustomFieldResponseSchema[];
   followers?: any[][];
   externalObjectId?: string;
+  sort?: (string | number)[];
 }
 
 export interface SearchMetaResponseSchema {
@@ -79,13 +80,24 @@ export interface AdditionalDetailsDTO {
   unReadConversations: boolean;
 }
 
+export type OpportunitySearchFilter =
+  | { field: string; operator: string; value?: unknown }
+  | { group: 'AND' | 'OR'; filters: OpportunitySearchFilter[] };
+
+export interface OpportunitySearchSort {
+  field: string;
+  direction: 'asc' | 'desc';
+}
+
 export interface OpportunitySearchBodyDTO {
   locationId: string;
-  query: string;
+  query?: string;
   limit: number;
-  page: number;
-  searchAfter: string[];
-  additionalDetails: AdditionalDetailsDTO;
+  page?: number;
+  searchAfter?: (string | number)[];
+  additionalDetails?: Partial<AdditionalDetailsDTO>;
+  filters?: OpportunitySearchFilter[];
+  sort?: OpportunitySearchSort[];
 }
 
 export interface PostSearchSuccessfulResponseDto {
