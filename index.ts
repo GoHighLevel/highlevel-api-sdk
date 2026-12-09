@@ -30,7 +30,7 @@ export { type RateLimitInfo, type RateLimitScope } from './lib/utils/rate-limit'
 export { SessionStorage, MongoDBSessionStorage, MemorySessionStorage, type MemorySessionStorageOptions, type ISessionData } from './lib/storage';
 
 // Logging classes and types
-export { Logger, LogLevel, type LogLevelType, type LogLevelString } from './lib/logging';
+export { Logger, LogLevel, type SDKLogger, type LogLevelType, type LogLevelString } from './lib/logging';
 
 // Webhook classes and types
 export {

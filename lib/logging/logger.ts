@@ -4,7 +4,15 @@ import { LogLevel, LogLevelType, parseLogLevel } from './log-level';
  * Logger class for the GHL SDK
  * Provides level-based logging with configurable verbosity
  */
-export class Logger {
+export interface SDKLogger {
+  error(message: string, ...args: any[]): void;
+  warn(message: string, ...args: any[]): void;
+  info(message: string, ...args: any[]): void;
+  debug(message: string, ...args: any[]): void;
+  child?(prefix: string): SDKLogger;
+}
+
+export class Logger implements SDKLogger {
   private level: LogLevel;
   private prefix: string;
 

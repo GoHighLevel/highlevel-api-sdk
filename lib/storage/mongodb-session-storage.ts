@@ -1,7 +1,7 @@
 import type { MongoClient, Db, Collection } from 'mongodb';
 import { SessionStorage } from './session-storage';
 import { ISessionData } from './interfaces';
-import { Logger } from '../logging';
+import { Logger, SDKLogger } from '../logging';
 
 type MongoDriver = typeof import('mongodb');
 
@@ -38,10 +38,10 @@ export class MongoDBSessionStorage extends SessionStorage {
     dbUrl: string,
     dbName: string,
     collectionName: string = 'application_sessions',
-    logger?: Logger
+    logger?: SDKLogger
   ) {
     super(
-      logger ? logger.child('MongoDB') : new Logger('warn', 'GHL SDK MongoDB')
+      logger ? (logger.child?.('MongoDB') ?? logger) : new Logger('warn', 'GHL SDK MongoDB')
     );
     this.dbUrl = dbUrl;
     this.dbName = dbName;

@@ -45,7 +45,7 @@ import { Users } from './code/users/users';
 import { VoiceAi } from './code/voice-ai/voice-ai';
 import { Workflows } from './code/workflows/workflows';
 import { SessionStorage, MemorySessionStorage, type ISessionData } from './storage';
-import { Logger, LogLevelType } from './logging';
+import { Logger, LogLevelType, SDKLogger } from './logging';
 import { WebhookManager } from './webhook';
 import { UserType } from './constants';
 import { GHLError, GHLNetworkError, GHLRefreshTokenInvalidError, createGHLError } from './errors';
@@ -104,6 +104,8 @@ export interface HighLevelConfig {
   clientSecret?: string;
   sessionStorage?: SessionStorage;
   logLevel?: LogLevelType;
+  /** Custom logger. When provided, it controls log filtering instead of logLevel. */
+  logger?: SDKLogger;
   /**
    * Ed25519 public key used to verify webhook signatures (x-ghl-signature header).
    * Falls back to the WEBHOOK_SIGNATURE_PUBLIC_KEY environment variable.
@@ -153,7 +155,7 @@ export class HighLevel implements TokenProvider {
   };
   private httpClient: AxiosInstance;
   private sessionStorage: SessionStorage;
-  private logger: Logger;
+  private logger: SDKLogger;
   // One refresh per resource at a time; concurrent callers await the same promise
   private refreshInFlight: Map<string, Promise<string | null>> = new Map();
   // Refresh token the OAuth server rejected, per resource; it is never sent again
@@ -216,7 +218,7 @@ export class HighLevel implements TokenProvider {
     }
 
     // Initialize logger FIRST (needed for other initialization steps)
-    this.logger = new Logger(config.logLevel || 'warn');
+    this.logger = config.logger ?? new Logger(config.logLevel || 'warn');
 
     // Set default configuration
     this.config = {
@@ -1113,7 +1115,7 @@ export class HighLevel implements TokenProvider {
         prefix = 'Memory';
       }
       
-      const childLogger = this.logger.child(prefix);
+      const childLogger = this.logger.child?.(prefix) ?? this.logger;
       (this.sessionStorage as any).logger = childLogger;
     }
   }

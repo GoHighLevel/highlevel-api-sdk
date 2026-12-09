@@ -1,4 +1,4 @@
-import { Logger } from '../logging';
+import { Logger, SDKLogger } from '../logging';
 import { ISessionData } from './interfaces';
 
 /**
@@ -6,9 +6,9 @@ import { ISessionData } from './interfaces';
  * Provides interface for storing and retrieving user sessions, tokens, and related data
  */
 export abstract class SessionStorage {
-  protected logger: Logger;
+  protected logger: SDKLogger;
 
-  constructor(logger?: Logger) {
+  constructor(logger?: SDKLogger) {
     this.logger = logger || new Logger('warn', 'GHL SDK Storage');
   }
   /**
