@@ -142,10 +142,11 @@ export class Payments {
       orderId: string;
       locationId?: string;
       altId: string;
+      altType?: string;
     },
     options?: AxiosRequestConfig
   ): Promise<Models.GetOrderResponseSchema> {
-    const paramDefs: Array<{name: string, in: string}> = [{name: 'orderId', in: 'path'},{name: 'locationId', in: 'query'},{name: 'altId', in: 'query'}];
+    const paramDefs: Array<{name: string, in: string}> = [{name: 'orderId', in: 'path'},{name: 'locationId', in: 'query'},{name: 'altId', in: 'query'},{name: 'altType', in: 'query'}];
     const extracted = extractParams(params, paramDefs);
     const requirements: string[] = ["Location-Access"];
     
