@@ -216,7 +216,7 @@ export class HighLevel implements TokenProvider {
     }
 
     // Initialize logger FIRST (needed for other initialization steps)
-    this.logger = new Logger(config.logLevel || 'warn');
+    this.logger = new Logger(config.logLevel ?? 'warn');
 
     // Set default configuration
     this.config = {
